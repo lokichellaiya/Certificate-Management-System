@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Apply for Certificate</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('/images/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    z-index: -1;
+"></div>
+
+<h1><img src="/images/logo.png"> Apply for Certificate</h1>
+<form method="post" th:action="@{/student/apply}">
+    <input type="hidden" name="studentId" th:value="${studentId}" />
+    <select name="certificateType" required>
+        <option value="">-- Select Certificate Type --</option>
+        <option value="Bonafide">Bonafide</option>
+        <option value="ID">ID</option>
+        <option value="Internship">Internship</option>
+    </select>
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>
